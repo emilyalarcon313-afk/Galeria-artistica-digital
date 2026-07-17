@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Artístico - Emily Alarcón</title>
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #4ea8de, #ff70a6, #ffd670);
+            --bg-light: #f8fafd;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --accent-pink: #ff477e;
+            --accent-blue: #0077b6;
+            --shadow-sm: 0 4px 6px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #ff477e;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand-info h2 {
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            color: #3b4252;
+        }
+
+        .brand-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-light {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+        }
+
+        .btn-light:hover {
+            background-color: #e2e8f0;
+        }
+
+        .btn-dark {
+            background-color: #0f172a;
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background-color: #1e293b;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 60px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 30px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .hero-card::before, .hero-card::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-color: rgba(255, 112, 166, 0.4);
+            border-style: solid;
+        }
+
+        .hero-card::before {
+            top: 20px; left: 20px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .hero-card::after {
+            bottom: 20px; right: 20px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--primary-grad);
+            margin: 15px auto 30px;
+            border-radius: 2px;
+        }
+
+        .student-info {
+            background-color: #f8fafc;
+            border-radius: 16px;
+            padding: 15px 30px;
+            display: inline-block;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .student-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .student-info h3 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        /* COLLECTION */
+        .collection-section {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .badge {
+            background-color: #e0f2fe;
+            color: #0284c7;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .collection-section h2 {
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .collection-section p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto 10px;
+        }
+
+        .disclaimer {
+            color: var(--accent-pink) !important;
+            font-weight: 700;
+            font-size: 0.85rem !important;
+            margin-bottom: 40px !important;
+        }
+
+        /* CONTROLS */
+        .controls-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .toggle-group {
+            background-color: #f1f5f9;
+            padding: 5px;
+            border-radius: 30px;
+            display: inline-flex;
+        }
+
+        .toggle-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+
+        .toggle-btn.active {
+            background-color: white;
+            color: var(--text-dark);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-green {
+            background-color: #10b981;
+            color: white;
+        }
+        .btn-green:hover {
+            background-color: #059669;
+        }
+
+        /* SLIDER VIEW */
+        .slider-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            min-height: 500px;
+        }
+
+        @media (max-width: 768px) {
+            .slider-container {
+                flex-direction: column;
+            }
+        }
+
+        .slider-image-container {
+            flex: 1.1;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f5f9;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-tag-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .slider-content {
+            flex: 1;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slider-content h3 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .slider-content p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .tag-list {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: #f0f7ff;
+            color: #0077b6;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* NAVIGATION */
+        .nav-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .nav-btn:hover {
+            background: #f8fafc;
+        }
+
+        .nav-prev { left: -22px; }
+        .nav-next { right: -22px; }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #0f172a;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* GRID VIEW */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            text-align: left;
+        }
+
+        .grid-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .grid-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .grid-info {
+            padding: 20px;
+        }
+
+        .grid-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .grid-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 15px;
+            height: 4.5em;
+            overflow: hidden;
+        }
+
+        /* MODALS */
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            animation: modalScale 0.3s ease;
+        }
+
+        @keyframes modalScale {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-body {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #ff70a6;
+        }
+
+        .modal-footer {
+            padding: 15px 25px;
+            background-color: #f8fafc;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-edit-trigger {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255, 71, 126, 0.9);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-edit-trigger:hover {
+            transform: scale(1.1);
+        }
+
+        /* DRAG AND DROP ZONE */
+        .upload-zone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .upload-zone:hover {
+            border-color: #0077b6;
+        }
+
+        .upload-zone img {
+            max-height: 100px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <div class="avatar">EA</div>
+            <div class="brand-info">
+                <h2>PORTAFOLIO ARTÍSTICO</h2>
+                <p>Emily Alarcon Mosquera</p>
+            </div>
+        </div>
+        <div class="header-buttons">
+            <button class="btn btn-light" id="btn-mute" onclick="toggleMute()">
+                🔊 Sonido: On
+            </button>
+            <button class="btn btn-light" id="btn-edit-login" onclick="solicitarAcceso()">
+                🔒 Editar
+            </button>
+            <button class="btn btn-dark" onclick="document.getElementById('obras-section').scrollIntoView({behavior: 'smooth'})">
+                Ver Obras
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-card">
+            <h1>Portafolio Digital</h1>
+            <div class="hero-divider"></div>
+            <div class="student-info">
+                <p>Estudiante:</p>
+                <h3>Emily Alarcon Mosquera</h3>
+                <p>CURSO: 2 "A" BGU</p>
+            </div>
+            <br>
+            <button class="btn btn-dark" style="padding: 14px 28px; font-size: 1rem;" onclick="document.getElementById('obras-section').scrollIntoView({behavior: 'smooth'})">
+                Explorar Galería ↓
+            </button>
+        </div>
+    </section>
+
+    <!-- OBRA SECTION / COLECCIÓN -->
+    <section class="collection-section" id="obras-section">
+        <span class="badge">Colección</span>
+        <h2>¡Bienvenidos a mi Galería Artística Digital!</h2>
+        <p>Los invitamos a explorar un espacio lleno de creatividad e inspiración.</p>
+        <p class="disclaimer">¡DISFRUTEN CADA OBRA QUE VEAN!</p>
+
+        <!-- CONTROLES -->
+        <div class="controls-row">
+            <div class="toggle-group">
+                <button class="toggle-btn active" id="btn-view-slides" onclick="setViewMode('slides')">🖼️ Diapositivas</button>
+                <button class="toggle-btn" id="btn-view-grid" onclick="setViewMode('grid')">grid_view Cuadrícula</button>
+            </div>
+            <button class="btn btn-green" id="btn-add-obra" style="display: none;" onclick="abrirModalObra(true)">
+                ➕ Agregar Nueva Obra
+            </button>
+        </div>
+
+        <!-- VISUALIZADOR PRINCIPAL (SLIDES) -->
+        <div id="viewer-container">
+            <!-- Renderizado dinámico -->
+        </div>
+
+    </section>
+
+    <!-- MODAL LOG-IN -->
+    <div class="modal" id="modal-login">
+        <div class="modal-card" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>🔒 Iniciar Sesión de Editor</h3>
+                <button onclick="cerrarModal('modal-login')" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Contraseña de Acceso:</label>
+                    <input type="password" id="login-password-input" class="form-control" placeholder="Contraseña...">
+                </div>
+            </div>
+            <div class="modal-footer" style="justify-content: flex-end;">
+                <button class="btn btn-light" onclick="cerrarModal('modal-login')">Cancelar</button>
+                <button class="btn btn-dark" onclick="verificarContraseña()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CREAR / EDITAR OBRA -->
+    <div class="modal" id="modal-obra">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">📝 Agregar Obra</h3>
+                <button onclick="cerrarModal('modal-obra')" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="obra-id-input">
+                <div class="form-group">
+                    <label>Título de la Obra</label>
+                    <input type="text" id="obra-titulo" class="form-control" placeholder="Ej. Armonía Silenciosa">
+                </div>
+                <div class="form-group">
+                    <label>Imagen de la Obra (URL)</label>
+                    <input type="text" id="obra-img-url" class="form-control" placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Descripción Corta / Concepto</label>
+                    <textarea id="obra-desc" class="form-control" rows="3" placeholder="Una exploración de trazos fluidos..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Melodía Generativa de la Obra</label>
+                    <select id="obra-melodia" class="form-control">
+                        <option value="violin">Violín</option>
+                        <option value="piano">Piano Suave</option>
+                        <option value="guitarra">Guitarra</option>
+                        <option value="musicbox">Caja de Música</option>
+                        <option value="flauta">Flauta</option>
+                        <option value="silencioso">Ninguno (Silencioso)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Etiquetas (Separadas por comas)</label>
+                    <input type="text" id="obra-etiquetas" class="form-control" placeholder="Ej. Azul Suave, Rosa Sutil">
+                </div>
+                <div class="form-group" style="border-top: 1px solid #f1f5f9; padding-top: 15px;">
+                    <label>Cambiar Contraseña de Editor</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="nueva-pass-input" class="form-control" placeholder="Nueva clave de acceso">
+                        <button class="btn btn-light" onclick="cambiarPasswordBase()">Actualizar Clave</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-light" style="background-color:#fee2e2; color:#ef4444;" id="btn-eliminar-obra" onclick="eliminarObraFirebase()">Eliminar Obra</button>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-light" onclick="cerrarModal('modal-obra')">Cancelar</button>
+                    <button class="btn btn-dark" onclick="guardarObraFirebase()">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONEXIÓN FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, onValue, set, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // ==========================================
+        // ⚠️ REEMPLAZA ESTO CON TUS DATOS DE FIREBASE
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "TU_API_KEY",
+            authDomain: "TU_PROJECT_ID.firebaseapp.com",
+            databaseURL: "https://TU_PROJECT_ID-default-rtdb.firebaseio.com",
+            projectId: "TU_PROJECT_ID",
+            storageBucket: "TU_PROJECT_ID.appspot.com",
+            messagingSenderId: "TU_SENDER_ID",
+            appId: "TU_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Estados Locales
+        let obrasList = [];
+        let editorPassword = "emily"; // Por defecto, se sincroniza desde Firebase
+        let esEditor = false;
+        let viewMode = 'slides'; // 'slides' o 'grid'
+        let currentSlideIndex = 0;
+        let isMuted = false;
+
+        // Audio sintetizado
+        let audioCtx = null;
+        let soundInterval = null;
+
+        // Carga inicial y escucha en tiempo real
+        onValue(ref(db, 'portafolio'), (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                if (data.password) {
+                    editorPassword = data.password;
+                }
+                if (data.obras) {
+                    // Convertir objeto de Firebase en Array para manipulación fácil
+                    obrasList = Object.keys(data.obras).map(key => ({
+                        id: key,
+                        ...data.obras[key]
+                    }));
+                } else {
+                    obrasList = [];
+                }
+            } else {
+                // Estructura inicial por defecto si Firebase está vacío
+                const defaultData = {
+                    password: "emily",
+                    obras: {
+                        "obra1": {
+                            titulo: "Armonía Silenciosa",
+                            img: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1000&q=80",
+                            desc: "Una exploración de trazos fluidos que fusionan el azul del cielo con el rosa del amanecer, evocando tranquilidad y el fluir continuo del tiempo. Esta pieza invita al espectador a encontrar orden en medio del caos abstracto.",
+                            melodia: "violin",
+                            etiquetas: "Azul Suave, Rosa Sutil"
+                        }
+                    }
+                };
+                set(ref(db, 'portafolio'), defaultData);
+                return;
+            }
+            renderPortfolio();
+        });
+
+        // Hacer globales las funciones para usarse en eventos de botones HTML
+        window.solicitarAcceso = function() {
+            if (esEditor) {
+                esEditor = false;
+                document.getElementById('btn-edit-login').innerText = "🔒 Editar";
+                document.getElementById('btn-add-obra').style.display = 'none';
+                renderPortfolio();
+                alert("Has cerrado sesión como editor.");
+            } else {
+                document.getElementById('modal-login').classList.add('active');
+                document.getElementById('login-password-input').focus();
+            }
+        }
+
+        window.verificarContraseña = function() {
+            const val = document.getElementById('login-password-input').value;
+            if (val === editorPassword) {
+                esEditor = true;
+                cerrarModal('modal-login');
+                document.getElementById('btn-edit-login').innerText = "🔓 Editor Activo";
+                document.getElementById('btn-add-obra').style.display = 'inline-flex';
+                document.getElementById('login-password-input').value = "";
+                renderPortfolio();
+            } else {
+                alert("Contraseña Incorrecta.");
+            }
+        }
+
+        window.cambiarPasswordBase = function() {
+            const nueva = document.getElementById('nueva-pass-input').value;
+            if (nueva.trim() !== "") {
+                set(ref(db, 'portafolio/password'), nueva).then(() => {
+                    editorPassword = nueva;
+                    alert("¡Contraseña de acceso cambiada correctamente en todos los dispositivos!");
+                    document.getElementById('nueva-pass-input').value = "";
+                });
+            }
+        }
+
+        window.setViewMode = function(mode) {
+            viewMode = mode;
+            document.getElementById('btn-view-slides').classList.toggle('active', mode === 'slides');
+            document.getElementById('btn-view-grid').classList.toggle('active', mode === 'grid');
+            renderPortfolio();
+        }
+
+        window.cerrarModal = function(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // RENDER DE VISTAS
+        function renderPortfolio() {
+            const container = document.getElementById('viewer-container');
+            container.innerHTML = "";
+            detenerMelodia();
+
+            if (obrasList.length === 0) {
+                container.innerHTML = "<p>No hay obras en el portafolio. ¡Inicia sesión como editor y crea una!</p>";
+                return;
+            }
+
+            if (viewMode === 'slides') {
+                if (currentSlideIndex >= obrasList.length) currentSlideIndex = 0;
+                const obra = obrasList[currentSlideIndex];
+
+                const sliderHTML = `
+                    <div class="slider-container">
+                        <button class="nav-btn nav-prev" onclick="changeSlide(-1)">❮</button>
+                        <div class="slider-image-container">
+                            <span class="slide-tag-label">Obra ${currentSlideIndex + 1}</span>
+                            <img src="${obra.img}" class="slider-image" alt="${obra.titulo}">
+                            ${esEditor ? `<button class="btn-edit-trigger" onclick="abrirModalObra(false, '${obra.id}')">✏️</button>` : ''}
+                        </div>
+                        <div class="slider-content">
+                            <h3>${obra.titulo}</h3>
+                            <p>${obra.desc}</p>
+                            <div class="tag-list">
+                                ${obra.etiquetas.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('')}
+                            </div>
+                            <button class="btn btn-light" style="background-color: #e0f2fe; color:#0284c7; width: max-content;" onclick="reproducirMelodia('${obra.melodia}')">
+                                🎵 Escuchar Melodía (${formatMelodiaName(obra.melodia)})
+                            </button>
+                        </div>
+                        <button class="nav-btn nav-next" onclick="changeSlide(1)">❯</button>
+                    </div>
+                    <div class="slider-dots">
+                        ${obrasList.map((_, idx) => `<span class="dot ${idx === currentSlideIndex ? 'active' : ''}" onclick="setSlide(${idx})"></span>`).join('')}
+                    </div>
+                `;
+                container.innerHTML = sliderHTML;
+
+            } else {
+                // VISTA CUADRÍCULA
+                const gridHTML = `
+                    <div class="grid-container">
+                        ${obrasList.map(obra => `
+                            <div class="grid-card">
+                                <img src="${obra.img}" class="grid-img" alt="${obra.titulo}">
+                                ${esEditor ? `<button class="btn-edit-trigger" onclick="abrirModalObra(false, '${obra.id}')">✏️</button>` : ''}
+                                <div class="grid-info">
+                                    <h3>${obra.titulo}</h3>
+                                    <p>${obra.desc}</p>
+                                    <button class="btn btn-light" style="background-color:#e0f2fe; color:#0284c7; width:100%; justify-content:center;" onclick="reproducirMelodia('${obra.melodia}')">
+                                        🎵 Escuchar (${formatMelodiaName(obra.melodia)})
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.innerHTML = gridHTML;
+            }
+        }
+
+        window.changeSlide = function(dir) {
+            currentSlideIndex = (currentSlideIndex + dir + obrasList.length) % obrasList.length;
+            renderPortfolio();
+        }
+
+        window.setSlide = function(idx) {
+            currentSlideIndex = idx;
+            renderPortfolio();
+        }
+
+        function formatMelodiaName(id) {
+            const names = { violin: "Violín", piano: "Piano", guitarra: "Guitarra", musicbox: "Caja de Música", flauta: "Flauta", silencioso: "Silencioso" };
+            return names[id] || "Silencioso";
+        }
+
+        // PANEL DE OPERACIONES DE OBRA
+        window.abrirModalObra = function(esNueva, id = null) {
+            const modal = document.getElementById('modal-obra');
+            modal.classList.add('active');
+
+            if (esNueva) {
+                document.getElementById('modal-title').innerText = "📝 Agregar Nueva Obra";
+                document.getElementById('obra-id-input').value = "";
+                document.getElementById('obra-titulo').value = "";
+                document.getElementById('obra-img-url').value = "";
+                document.getElementById('obra-desc').value = "";
+                document.getElementById('obra-melodia').value = "violin";
+                document.getElementById('obra-etiquetas').value = "";
+                document.getElementById('btn-eliminar-obra').style.display = "none";
+            } else {
+                document.getElementById('modal-title').innerText = "✏️ Editar Obra";
+                const obra = obrasList.find(o => o.id === id);
+                document.getElementById('obra-id-input').value = obra.id;
+                document.getElementById('obra-titulo').value = obra.titulo;
+                document.getElementById('obra-img-url').value = obra.img;
+                document.getElementById('obra-desc').value = obra.desc;
+                document.getElementById('obra-melodia').value = obra.melodia;
+                document.getElementById('obra-etiquetas').value = obra.etiquetas;
+                document.getElementById('btn-eliminar-obra').style.display = "block";
+            }
+        }
+
+        window.guardarObraFirebase = function() {
+            const id = document.getElementById('obra-id-input').value;
+            const obraData = {
+                titulo: document.getElementById('obra-titulo').value,
+                img: document.getElementById('obra-img-url').value,
+                desc: document.getElementById('obra-desc').value,
+                melodia: document.getElementById('obra-melodia').value,
+                etiquetas: document.getElementById('obra-etiquetas').value
+            };
+
+            if (!obraData.titulo || !obraData.img) {
+                alert("El título y la imagen son obligatorios");
+                return;
+            }
+
+            if (id) {
+                // Editar existente
+                update(ref(db, `portafolio/obras/${id}`), obraData).then(() => {
+                    cerrarModal('modal-obra');
+                    alert("Obra actualizada!");
+                });
+            } else {
+                // Agregar nueva obra con id aleatorio
+                const newId = 'obra_' + Date.now();
+                set(ref(db, `portafolio/obras/${newId}`), obraData).then(() => {
+                    cerrarModal('modal-obra');
+                    alert("Nueva obra añadida!");
+                });
+            }
+        }
+
+        window.eliminarObraFirebase = function() {
+            const id = document.getElementById('obra-id-input').value;
+            if (id && confirm("¿De verdad quieres eliminar esta obra?")) {
+                remove(ref(db, `portafolio/obras/${id}`)).then(() => {
+                    cerrarModal('modal-obra');
+                    alert("Obra eliminada.");
+                });
+            }
+        }
+
+        // SINTETIZADOR DE AUDIO INTEGRADO (WEB AUDIO API)
+        window.toggleMute = function() {
+            isMuted = !isMuted;
+            document.getElementById('btn-mute').innerText = isMuted ? "🔇 Silenciado" : "🔊 Sonido: On";
+            if (isMuted) detenerMelodia();
+        }
+
+        function detenerMelodia() {
+            if (soundInterval) {
+                clearInterval(soundInterval);
+                soundInterval = null;
+            }
+        }
+
+        window.reproducirMelodia = function(tipo) {
+            detenerMelodia();
+            if (isMuted || tipo === 'silencioso') return;
+
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            // Notas para generar la melodía generativa
+            const escalas = {
+                violin: [293.66, 329.63, 392.00, 440.00, 587.33, 659.25], // Escala etérea (re, mi, sol...)
+                piano: [130.81, 164.81, 196.00, 261.63, 329.63, 392.00, 523.25],
+                guitarra: [146.83, 196.00, 246.94, 293.66, 329.63, 392.00],
+                musicbox: [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 1046.50],
+                flauta: [349.23, 392.00, 440.00, 523.25, 587.33, 698.46]
+            };
+
+            const notas = escalas[tipo] || escalas.piano;
+            let step = 0;
+
+            soundInterval = setInterval(() => {
+                const f = notas[Math.floor(Math.random() * notas.length)];
+                sonarNota(f, tipo);
+                step++;
+                if (step > 12) detenerMelodia(); // Melodía corta de 12 notas
+            }, 300);
+        }
+
+        function sonarNota(frecuencia, tipo) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            // Ajustar timbres según instrumento
+            if (tipo === 'violin') {
+                osc.type = 'sawtooth';
+                gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.8);
+            } else if (tipo === 'piano') {
+                osc.type = 'triangle';
+                gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.2);
+            } else if (tipo === 'guitarra') {
+                osc.type = 'triangle';
+                // Efecto de cuerda pulsada
+                gainNode.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.7);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.7);
+            } else if (tipo === 'musicbox') {
+                osc.type = 'sine';
+                gainNode.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.5);
+            } else if (tipo === 'flauta') {
+                osc.type = 'sine';
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.0);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.0);
+            }
+        }
+    </script>
+</body>
+</html>
